@@ -1,0 +1,58 @@
+name: Publish APK Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Workflow run ID containing ArsyDrive-debug-apk artifact'
+        required: true
+      tag:
+        description: 'Release tag'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from build run
+        uses: actions/download-artifact@v4
+        with:
+          name: ArsyDrive-debug-apk
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+
+      - name: Rename APK and create/update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          cp dist/app-debug.apk dist/ArsyDrive-debug.apk
+          ls -lh dist
+          SHA1="$(grep -i '^SHA-1:' dist/build-info.txt | head -n 1 | sed 's/^SHA-1: *//')"
+          cat > release-notes.md <<EOF
+          ## ArsyDrive v1.0.0 (Debug Build)
+
+          - **App Name:** ArsyDrive
+          - **Package Name:** \`com.cloud.arsynox\`
+          - **Signing:** Debug keystore (Android Debug)
+          - **SHA-1 Fingerprint:** \`${SHA1}\`
+          - **Build Run:** https://github.com/${REPO}/actions/runs/${{ inputs.run_id }}
+
+          > Note: Because this build uses a runner-generated debug keystore, add the SHA-1 fingerprint above in Google Cloud Console for Google Drive sign-in. Future CI debug builds will generate a different SHA-1 unless a persistent keystore is configured.
+          EOF
+          if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/ArsyDrive-debug.apk dist/build-info.txt -R "$REPO" --clobber
+            gh release edit "$TAG" -R "$REPO" --notes-file release-notes.md --title "ArsyDrive ${TAG}"
+          else
+            gh release create "$TAG" dist/ArsyDrive-debug.apk dist/build-info.txt \
+              -R "$REPO" \
+              --title "ArsyDrive ${TAG}" \
+              --notes-file release-notes.md
+          fi
