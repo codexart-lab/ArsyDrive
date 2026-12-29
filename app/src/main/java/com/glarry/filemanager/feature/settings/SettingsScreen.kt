@@ -348,7 +348,7 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Local browsing and previews run on this device. When you choose an upload, CLOUD sends the selected file to the Google Drive account you chose. Google handles sign-in and Drive authorization; access tokens are kept in memory while the app runs and are not stored by CLOUD.",
+                        text = "Local browsing and previews run on this device. When you choose an upload, ArsyDrive sends the selected file to the Google Drive account you chose. Google handles sign-in and Drive authorization; access tokens are kept in memory while the app runs and are not stored by ArsyDrive.",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
@@ -373,7 +373,7 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "CLOUD File Manager",
+                        text = "ArsyDrive File Manager",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )

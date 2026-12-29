@@ -103,7 +103,7 @@ class GoogleDriveProvider(
                 request.setConnectTimeout(20_000)
                 request.setReadTimeout(60_000)
             }
-        ).setApplicationName("CLOUD").build()
+        ).setApplicationName("ArsyDrive").build()
 
     /**
      * Runs a Drive call with a valid token. If Google answers 401 (token expired/revoked)

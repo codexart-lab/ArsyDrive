@@ -150,7 +150,7 @@ object FileActions {
             return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            toast(context, "Allow CLOUD to install apps, then tap Install again")
+            toast(context, "Allow ArsyDrive to install apps, then tap Install again")
             launch(
                 context,
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
@@ -172,7 +172,7 @@ object FileActions {
 
     fun installApkUri(context: Context, uri: Uri) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            toast(context, "Allow CLOUD to install apps, then tap Install again")
+            toast(context, "Allow ArsyDrive to install apps, then tap Install again")
             launch(
                 context,
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))

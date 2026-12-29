@@ -1,0 +1,73 @@
+name: Build ArsyDrive Debug APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK packages
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          echo "ANDROID_HOME=$SDK_ROOT"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK and extract SHA-1 fingerprint
+        id: verify
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          APKSIGNER="$SDK_ROOT/build-tools/35.0.0/apksigner"
+          AAPT2="$SDK_ROOT/build-tools/35.0.0/aapt2"
+          CERT_OUT="$("$APKSIGNER" verify --print-certs "$APK")"
+          echo "$CERT_OUT"
+          SHA1="$(echo "$CERT_OUT" | grep -i 'SHA-1 digest:' | head -n 1 | sed 's/.*SHA-1 digest: *//' | tr -d ' ' | sed 's/\(..\)/\1:/g; s/:$//' | tr '[:lower:]' '[:upper:]')"
+          BADGING="$("$AAPT2" dump badging "$APK" | head -n 30)"
+          echo "$BADGING"
+          {
+            echo "App Name: ArsyDrive"
+            echo "Package Name: com.cloud.arsynox"
+            echo "SHA-1: $SHA1"
+            echo "---"
+            echo "$CERT_OUT"
+            echo "---"
+            echo "$BADGING"
+          } > build-info.txt
+          {
+            echo "### Build Info"
+            echo "- **App Name:** ArsyDrive"
+            echo "- **Package Name:** \`com.cloud.arsynox\`"
+            echo "- **SHA-1:** \`$SHA1\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArsyDrive-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            build-info.txt
+          if-no-files-found: error

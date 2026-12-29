@@ -518,10 +518,10 @@ private fun PermissionScreen(onAllow: () -> Unit, onSkip: () -> Unit) {
             Icon(Icons.Rounded.FolderOpen, null, tint = AccentBlue, modifier = Modifier.size(48.dp))
         }
         Spacer(Modifier.height(24.dp))
-        Text("Let CLOUD see your files", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text("Let ArsyDrive see your files", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
         Text(
-            "To show and manage files on this device, CLOUD needs storage access. Local browsing stays on your device; if you choose to upload or share a file, it is sent to the Google Drive account or app you select.",
+            "To show and manage files on this device, ArsyDrive needs storage access. Local browsing stays on your device; if you choose to upload or share a file, it is sent to the Google Drive account or app you select.",
             style = MaterialTheme.typography.bodyMedium, color = TextSecondary, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(28.dp))

@@ -95,7 +95,7 @@ class PhoneBackupWorker(context: Context, params: WorkerParameters) : CoroutineW
     private val categoryFolders = mutableMapOf<BackupCategory, String>()
 
     override suspend fun getForegroundInfo(): ForegroundInfo =
-        foreground("CLOUD phone backup", "Preparing backup…", 0, indeterminate = true)
+        foreground("ArsyDrive phone backup", "Preparing backup…", 0, indeterminate = true)
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val id = inputData.getString(KEY_JOB)
@@ -224,7 +224,7 @@ class PhoneBackupWorker(context: Context, params: WorkerParameters) : CoroutineW
         }
 
         try {
-            setForeground(foreground("CLOUD phone backup", "Scanning files…", 0, indeterminate = true))
+            setForeground(foreground("ArsyDrive phone backup", "Scanning files…", 0, indeterminate = true))
             val root = if (config.entireSharedStorage) {
                 if (!PhoneBackupManager(applicationContext).canBackUpEntireStorage()) {
                     throw StopBackup("Shared storage access is unavailable")

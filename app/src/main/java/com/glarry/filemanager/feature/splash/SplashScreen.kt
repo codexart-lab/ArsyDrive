@@ -264,7 +264,7 @@ fun GlarrySplashScreen(onFinished: () -> Unit) {
             Spacer(Modifier.height(14.dp))
 
             Text(
-                text = "CLOUD",
+                text = "ArsyDrive",
                 color = Color.White,
                 fontSize = 31.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -335,7 +335,7 @@ fun GlarrySplashScreen(onFinished: () -> Unit) {
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "Open CLOUD",
+                        text = "Open ArsyDrive",
                         color = pillText,
                         fontSize = 15.5.sp,
                         fontWeight = FontWeight.SemiBold,

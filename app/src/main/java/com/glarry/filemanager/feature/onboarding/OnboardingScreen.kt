@@ -64,7 +64,7 @@ fun OnboardingScreen(
         }
         Spacer(Modifier.height(24.dp))
         Text(
-            "Welcome to CLOUD",
+            "Welcome to ArsyDrive",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center

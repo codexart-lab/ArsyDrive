@@ -107,7 +107,7 @@ fun HomeScreen(
                 ) {
                     Column {
                         Text(
-                            text = "CLOUD",
+                            text = "ArsyDrive",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp

@@ -309,7 +309,7 @@ fun DrivesScreen(
                             Column(Modifier.weight(1f)) {
                                 Text("Google Drive", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                                 Text(
-                                    state.activeAccount?.email ?: "Your cloud, inside CLOUD",
+                                    state.activeAccount?.email ?: "Your cloud, inside ArsyDrive",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = TextSecondary,
                                     maxLines = 1,
@@ -681,7 +681,7 @@ fun DrivesScreen(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { signOutFor = null },
             title = { Text("Disconnect account?") },
-            text = { Text("${account.email} will be removed from CLOUD. Your files in Google Drive are not touched.") },
+            text = { Text("${account.email} will be removed from ArsyDrive. Your files in Google Drive are not touched.") },
             confirmButton = {
                 Button(
                     onClick = { viewModel.disconnect(account.email); signOutFor = null },
@@ -818,7 +818,7 @@ private fun SignInHero(isSigningIn: Boolean, onSignIn: () -> Unit) {
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            "Browse every folder, preview all your photos and videos, download or clean up files – without leaving CLOUD.",
+            "Browse every folder, preview all your photos and videos, download or clean up files – without leaving ArsyDrive.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary,
             textAlign = TextAlign.Center,
@@ -857,7 +857,7 @@ private fun SignInHero(isSigningIn: Boolean, onSignIn: () -> Unit) {
         }
         Spacer(Modifier.height(14.dp))
         Text(
-            "Google asks for your OK once. CLOUD never sees or stores your password.",
+            "Google asks for your OK once. ArsyDrive never sees or stores your password.",
             style = MaterialTheme.typography.labelSmall,
             color = TextTertiary,
             textAlign = TextAlign.Center,

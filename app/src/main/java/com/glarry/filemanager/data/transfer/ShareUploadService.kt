@@ -48,7 +48,7 @@ class ShareUploadService : Service() {
         const val SESSION = "session"
         const val WIFI_ONLY = "wifiOnly"
         const val SKIP_IDENTICAL = "skipIdentical"
-        private const val CANCEL = "com.cloud.filemanager.CANCEL_SHARED_UPLOAD"
+        private const val CANCEL = "com.cloud.arsynox.CANCEL_SHARED_UPLOAD"
         private const val CHANNEL = "shared_uploads"
         private const val NOTIFICATION = 7413
         private const val DONE_NOTIFICATION = 7414
@@ -95,7 +95,7 @@ class ShareUploadService : Service() {
         startForeground(
             NOTIFICATION,
             notification(
-                title = "CLOUD shared upload",
+                title = "ArsyDrive shared upload",
                 text = "Preparing ${uris.size} file(s)…",
                 percent = 0,
                 indeterminate = true
@@ -215,7 +215,7 @@ class ShareUploadService : Service() {
             if (uploadedOk > 0) {
                 runCatching { container.driveSyncManager.enqueue(email) }
             }
-            val doneTitle = if (failedCount == 0) "Upload complete • 100%" else "CLOUD upload finished"
+            val doneTitle = if (failedCount == 0) "Upload complete • 100%" else "ArsyDrive upload finished"
             val summary = when {
                 failedCount == 0 -> "${Formatters.formatProgressSummary(100)} • Uploaded $uploadedOk file(s)"
                 uploadedOk == 0 -> "Could not upload $failedCount file(s)"
@@ -268,7 +268,7 @@ class ShareUploadService : Service() {
                 notifications.notify(
                     NOTIFICATION,
                     notification(
-                        title = "CLOUD shared upload",
+                        title = "ArsyDrive shared upload",
                         text = "Waiting for connection…",
                         percent = 0,
                         indeterminate = true
