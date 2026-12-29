@@ -33,11 +33,15 @@ jobs:
           REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
         run: |
-          cp dist/app-debug.apk dist/ArsyDrive-debug.apk
-          ls -lh dist
-          SHA1="$(grep -i '^SHA-1:' dist/build-info.txt | head -n 1 | sed 's/^SHA-1: *//')"
+          APK_SRC="$(find dist -name 'app-debug.apk' -type f | head -n 1)"
+          INFO_SRC="$(find dist -name 'build-info.txt' -type f | head -n 1)"
+          test -n "$APK_SRC" && test -n "$INFO_SRC"
+          cp "$APK_SRC" ./ArsyDrive-debug.apk
+          cp "$INFO_SRC" ./build-info.txt
+          ls -lh ./ArsyDrive-debug.apk ./build-info.txt
+          SHA1="$(grep -i '^SHA-1:' ./build-info.txt | head -n 1 | sed 's/^SHA-1: *//')"
           cat > release-notes.md <<EOF
-          ## ArsyDrive v1.0.0 (Debug Build)
+          ## ArsyDrive ${TAG} (Debug Build)
 
           - **App Name:** ArsyDrive
           - **Package Name:** \`com.cloud.arsynox\`
@@ -48,10 +52,10 @@ jobs:
           > Note: Because this build uses a runner-generated debug keystore, add the SHA-1 fingerprint above in Google Cloud Console for Google Drive sign-in. Future CI debug builds will generate a different SHA-1 unless a persistent keystore is configured.
           EOF
           if gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/ArsyDrive-debug.apk dist/build-info.txt -R "$REPO" --clobber
+            gh release upload "$TAG" ./ArsyDrive-debug.apk ./build-info.txt -R "$REPO" --clobber
             gh release edit "$TAG" -R "$REPO" --notes-file release-notes.md --title "ArsyDrive ${TAG}"
           else
-            gh release create "$TAG" dist/ArsyDrive-debug.apk dist/build-info.txt \
+            gh release create "$TAG" ./ArsyDrive-debug.apk ./build-info.txt \
               -R "$REPO" \
               --title "ArsyDrive ${TAG}" \
               --notes-file release-notes.md
